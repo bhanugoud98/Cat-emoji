@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mini Mood Cat 😸</title>
+<style>
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    color: white;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+    background: rgba(0,0,0,0.25);
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    max-width: 380px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+
+  h1 {
+    margin: 0.4em 0 0.8em;
+    font-size: 2.4rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+
+  .cat {
+    font-size: 6.5rem;
+    margin: 0.4em 0 0.8em;
+    transition: transform 0.4s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .cat:hover {
+    transform: scale(1.15) rotate(8deg);
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 1.2rem 0;
+  }
+
+  button {
+    padding: 0.9em 1.5em;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s;
+    backdrop-filter: blur(4px);
+  }
+
+  button:hover {
+    background: rgba(255,255,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  #message {
+    font-size: 1.3rem;
+    margin-top: 1.5rem;
+    min-height: 1.6em;
+    opacity: 0.9;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Mood Cat</h1>
+  <div class="cat" id="cat">😸</div>
+  
+  <div class="buttons">
+    <button onclick="setMood('happy')">Happy 😻</button>
+    <button onclick="setMood('chill')">Chill 😼</button>
+    <button onclick="setMood('angry')">Grumpy 😾</button>
+    <button onclick="setMood('sleepy')">Sleepy 😿</button>
+  </div>
+
+  <div id="message">click a button to change my mood...</div>
+</div>
+
+<script>
+const cat = document.getElementById('cat');
+const message = document.getElementById('message');
+
+const moods = {
+  happy:  { emoji: '😻',   text: "Purrrfect day! ★彡" },
+  chill:  { emoji: '😼',   text: "Just vibin'..." },
+  angry:  { emoji: '😾',   text: "Who touched my tail?!?!" },
+  sleepy: { emoji: '😿',   text: "five more minutes... zzz" }
+};
+
+function setMood(mood) {
+  const selected = moods[mood];
+  cat.textContent = selected.emoji;
+  
+  // tiny animation
+  cat.style.transform = 'scale(1.4)';
+  setTimeout(() => cat.style.transform = 'scale(1)', 300);
+  
+  message.textContent = selected.text;
+}
+
+// random mood on load
+const moodKeys = Object.keys(moods);
+setMood(moodKeys[Math.floor(Math.random() * moodKeys.length)]);
+</script>
+</body>
+</html>
